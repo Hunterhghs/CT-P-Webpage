@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Clean Transition & Pollution</title>
+<style>
+  :root {
+    --green: #2e8b57;
+    --dark: #0f2f1f;
+    --light: #f4f9f4;
+    --accent: #4caf50;
+    --text: #1c2a22;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--light);
+  }
+  header {
+    background: linear-gradient(135deg, var(--dark), var(--green));
+    color: white;
+    padding: 4rem 1.5rem;
+    text-align: center;
+  }
+  header h1 { font-size: 2.6rem; margin-bottom: 0.6rem; }
+  header p { font-size: 1.15rem; opacity: 0.92; max-width: 720px; margin: 0 auto; }
+  nav {
+    background: var(--dark);
+    padding: 0.85rem;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 1rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+  nav a:hover { color: var(--accent); }
+  main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+  }
+  section { margin-bottom: 3rem; }
+  h2 {
+    color: var(--dark);
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 0.4rem;
+    margin-bottom: 1rem;
+    font-size: 1.7rem;
+  }
+  h3 { color: var(--green); margin: 1.2rem 0 0.5rem; }
+  p { margin-bottom: 1rem; }
+  ul { margin: 0.5rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.4rem; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .stat {
+    background: white;
+    border-left: 4px solid var(--accent);
+    padding: 1.2rem;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .stat .num {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--green);
+    display: block;
+  }
+  .stat .label { font-size: 0.9rem; color: #555; }
+  .callout {
+    background: white;
+    border-left: 4px solid var(--green);
+    padding: 1.2rem 1.4rem;
+    border-radius: 6px;
+    margin: 1.2rem 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+  footer {
+    background: var(--dark);
+    color: #cfd8d1;
+    text-align: center;
+    padding: 1.8rem 1rem;
+    font-size: 0.9rem;
+  }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>The Clean Transition & Pollution</h1>
+  <p>How the global shift to clean energy is reshaping the air we breathe, the water we drink, and the planet we share.</p>
+</header>
+
+<nav>
+  <a href="#overview">Overview</a>
+  <a href="#impact">Impact</a>
+  <a href="#sectors">Sectors</a>
+  <a href="#challenges">Challenges</a>
+  <a href="#outlook">Outlook</a>
+</nav>
+
+<main>
+
+<section id="overview">
+  <h2>What Is the Clean Transition?</h2>
+  <p>The <strong>clean energy transition</strong> refers to the global shift away from fossil fuels — coal, oil, and natural gas — toward low-carbon and renewable energy sources such as solar, wind, hydro, geothermal, and nuclear power. It also includes electrification of transport, energy efficiency improvements, and the adoption of cleaner industrial processes.</p>
+  <p>While the primary motivator is reducing greenhouse gas emissions to limit climate change, the transition has profound co-benefits — chief among them, a dramatic reduction in air, water, and soil pollution.</p>
+</section>
+
+<section id="impact">
+  <h2>Impact on Pollution</h2>
+  <div class="stats">
+    <div class="stat"><span class="num">7M+</span><span class="label">Annual deaths from air pollution worldwide (WHO)</span></div>
+    <div class="stat"><span class="num">~75%</span><span class="label">Of global CO₂ emissions come from fossil fuels</span></div>
+    <div class="stat"><span class="num">99%</span><span class="label">Of the world breathes air exceeding WHO limits</span></div>
+    <div class="stat"><span class="num">-90%</span><span class="label">PM2.5 reduction potential from full electrification</span></div>
+  </div>
+
+  <h3>Air Quality</h3>
+  <p>Burning fossil fuels releases particulate matter (PM2.5), nitrogen oxides (NOₓ), sulfur dioxide (SO₂), and volatile organic compounds (VOCs). These pollutants cause asthma, heart disease, lung cancer, and premature death. Replacing coal plants with wind and solar, and gasoline cars with EVs, eliminates these emissions at the source.</p>
+
+  <h3>Water Quality</h3>
+  <p>Coal mining, oil extraction, and fracking contaminate groundwater and surface water with heavy metals, hydrocarbons, and chemicals. Renewables like solar and wind use a tiny fraction of the water that thermal power plants require for cooling — easing pressure on freshwater systems.</p>
+
+  <h3>Soil & Ecosystems</h3>
+  <p>Acid rain, oil spills, and coal ash contamination have devastated ecosystems for decades. A clean transition reduces these inputs, allowing forests, soils, and waterways to recover.</p>
+</section>
+
+<section id="sectors">
+  <h2>Key Sectors Driving Change</h2>
+
+  <div class="callout">
+    <strong>⚡ Electricity</strong><br>
+    Solar and wind are now the cheapest sources of new electricity in most of the world. Every coal plant retired prevents thousands of tons of SO₂, NOₓ, and mercury emissions per year.
+  </div>
+
+  <div class="callout">
+    <strong>🚗 Transportation</strong><br>
+    EVs eliminate tailpipe emissions, the largest source of urban air pollution. Even when charged on today's grid, an EV produces far less pollution over its lifetime than a gasoline car.
+  </div>
+
+  <div class="callout">
+    <strong>🏭 Industry</strong><br>
+    Green hydrogen, electric arc furnaces, and carbon capture are decarbonizing steel, cement, and chemicals — industries historically responsible for both CO₂ and toxic local pollution.
+  </div>
+
+  <div class="callout">
+    <strong>🏠 Buildings</strong><br>
+    Heat pumps replace gas furnaces, eliminating indoor combustion and improving both outdoor and indoor air quality.
+  </div>
+</section>
+
+<section id="challenges">
+  <h2>Challenges & Trade-offs</h2>
+  <p>The clean transition is not pollution-free. It introduces new challenges that must be managed responsibly:</p>
+  <ul>
+    <li><strong>Mining impacts:</strong> Lithium, cobalt, nickel, and rare earth extraction can pollute local environments if poorly regulated.</li>
+    <li><strong>End-of-life waste:</strong> Solar panels, wind turbine blades, and EV batteries require robust recycling infrastructure.</li>
+    <li><strong>Manufacturing emissions:</strong> Producing clean energy hardware still has a carbon footprint — though it is repaid many times over during operation.</li>
+    <li><strong>Grid intermittency:</strong> Variable renewables require storage and grid upgrades to fully replace baseload fossil plants.</li>
+  </ul>
+  <p>The net effect, however, is overwhelmingly positive: lifecycle studies consistently show renewables produce a small fraction of the pollution of fossil alternatives.</p>
+</section>
+
+<section id="outlook">
+  <h2>Outlook</h2>
+  <p>The International Energy Agency projects that a full clean transition aligned with net-zero by 2050 could prevent millions of premature deaths annually and restore air quality in major cities to safe levels for the first time in over a century.</p>
+  <p>Cities that have aggressively pursued clean energy — such as London, Beijing, and Los Angeles — have already documented measurable air quality improvements. The clean transition is not just a climate strategy; it is one of the largest public health interventions in human history.</p>
+  <div class="callout">
+    <strong>The bottom line:</strong> Every solar panel installed, every EV on the road, and every coal plant retired translates directly into cleaner air, cleaner water, and healthier communities.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 · An informational resource on the Clean Transition & Pollution</p>
+  <p>Sources: WHO, IEA, IPCC, EPA</p>
+</footer>
+
+</body>
+</html>
