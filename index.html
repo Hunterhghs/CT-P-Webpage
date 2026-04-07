@@ -10,6 +10,7 @@
     --dark: #0f2f1f;
     --light: #f4f9f4;
     --accent: #4caf50;
+    --sky: #cfe8df;
     --text: #1c2a22;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -22,11 +23,19 @@
   header {
     background: linear-gradient(135deg, var(--dark), var(--green));
     color: white;
-    padding: 4rem 1.5rem;
+    padding: 0;
     text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-content {
+    padding: 4rem 1.5rem 2rem;
+    position: relative;
+    z-index: 2;
   }
   header h1 { font-size: 2.6rem; margin-bottom: 0.6rem; }
   header p { font-size: 1.15rem; opacity: 0.92; max-width: 720px; margin: 0 auto; }
+  .hero-svg { display: block; width: 100%; height: auto; }
   nav {
     background: var(--dark);
     padding: 0.85rem;
@@ -80,6 +89,22 @@
     display: block;
   }
   .stat .label { font-size: 0.9rem; color: #555; }
+  .sector-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+    margin-top: 1.2rem;
+  }
+  .sector {
+    background: white;
+    border-radius: 8px;
+    padding: 1.4rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    text-align: center;
+  }
+  .sector svg { width: 70px; height: 70px; margin-bottom: 0.6rem; }
+  .sector h4 { color: var(--dark); margin-bottom: 0.4rem; font-size: 1.1rem; }
+  .sector p { font-size: 0.92rem; color: #444; margin: 0; }
   .callout {
     background: white;
     border-left: 4px solid var(--green);
@@ -88,6 +113,21 @@
     margin: 1.2rem 0;
     box-shadow: 0 2px 6px rgba(0,0,0,0.05);
   }
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .compare > div {
+    background: white;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .compare svg { width: 100%; height: auto; max-width: 280px; }
+  .compare h4 { margin-top: 0.5rem; color: var(--dark); }
   footer {
     background: var(--dark);
     color: #cfd8d1;
@@ -96,13 +136,53 @@
     font-size: 0.9rem;
   }
   footer a { color: var(--accent); }
+  @media (max-width: 540px) {
+    .compare { grid-template-columns: 1fr; }
+    header h1 { font-size: 2rem; }
+  }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>The Clean Transition & Pollution</h1>
-  <p>How the global shift to clean energy is reshaping the air we breathe, the water we drink, and the planet we share.</p>
+  <div class="hero-content">
+    <h1>The Clean Transition & Pollution</h1>
+    <p>How the global shift to clean energy is reshaping the air we breathe, the water we drink, and the planet we share.</p>
+  </div>
+  <svg class="hero-svg" viewBox="0 0 1200 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="skyGrad" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0%" stop-color="#2e8b57" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#cfe8df" stop-opacity="1"/>
+      </linearGradient>
+    </defs>
+    <rect width="1200" height="220" fill="url(#skyGrad)"/>
+    <circle cx="980" cy="60" r="32" fill="#fff5b8" opacity="0.9"/>
+    <path d="M0,180 Q150,140 300,165 T600,160 T900,170 T1200,150 L1200,220 L0,220 Z" fill="#1f5a3a"/>
+    <path d="M0,200 Q200,175 400,190 T800,185 T1200,195 L1200,220 L0,220 Z" fill="#0f2f1f"/>
+    <g transform="translate(180,90)">
+      <line x1="0" y1="0" x2="0" y2="90" stroke="#fff" stroke-width="3"/>
+      <ellipse cx="0" cy="0" rx="3" ry="3" fill="#fff"/>
+      <path d="M0,0 L40,-15 L38,-5 Z" fill="#fff"/>
+      <path d="M0,0 L-30,-30 L-22,-22 Z" fill="#fff"/>
+      <path d="M0,0 L-15,40 L-22,32 Z" fill="#fff"/>
+    </g>
+    <g transform="translate(420,110)">
+      <line x1="0" y1="0" x2="0" y2="70" stroke="#fff" stroke-width="2.5"/>
+      <path d="M0,0 L32,-12 L30,-4 Z" fill="#fff"/>
+      <path d="M0,0 L-24,-24 L-18,-18 Z" fill="#fff"/>
+      <path d="M0,0 L-12,32 L-18,26 Z" fill="#fff"/>
+    </g>
+    <g transform="translate(700,140)">
+      <rect x="-40" y="0" width="80" height="40" fill="#1a3d70" stroke="#fff" stroke-width="1.5" transform="skewX(-15)"/>
+      <line x1="-30" y1="0" x2="-42" y2="40" stroke="#fff" stroke-width="1"/>
+      <line x1="-10" y1="0" x2="-22" y2="40" stroke="#fff" stroke-width="1"/>
+      <line x1="10" y1="0" x2="-2" y2="40" stroke="#fff" stroke-width="1"/>
+      <line x1="30" y1="0" x2="18" y2="40" stroke="#fff" stroke-width="1"/>
+      <line x1="-40" y1="13" x2="40" y2="13" stroke="#fff" stroke-width="1"/>
+      <line x1="-40" y1="26" x2="40" y2="26" stroke="#fff" stroke-width="1"/>
+    </g>
+  </svg>
 </header>
 
 <nav>
@@ -123,6 +203,56 @@
 
 <section id="impact">
   <h2>Impact on Pollution</h2>
+
+  <div class="compare">
+    <div>
+      <svg viewBox="0 0 280 180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="280" height="180" fill="#e8d8c8"/>
+        <rect x="60" y="60" width="50" height="100" fill="#4a3a2a"/>
+        <rect x="120" y="40" width="50" height="120" fill="#4a3a2a"/>
+        <rect x="180" y="70" width="40" height="90" fill="#4a3a2a"/>
+        <rect x="65" y="40" width="40" height="20" fill="#3a2a1a"/>
+        <rect x="125" y="20" width="40" height="20" fill="#3a2a1a"/>
+        <rect x="183" y="50" width="34" height="20" fill="#3a2a1a"/>
+        <ellipse cx="85" cy="25" rx="18" ry="10" fill="#7a6a5a" opacity="0.8"/>
+        <ellipse cx="145" cy="8" rx="22" ry="11" fill="#5a4a3a" opacity="0.9"/>
+        <ellipse cx="200" cy="35" rx="16" ry="9" fill="#7a6a5a" opacity="0.8"/>
+        <ellipse cx="120" cy="0" rx="30" ry="8" fill="#6a5a4a" opacity="0.7"/>
+        <rect x="0" y="160" width="280" height="20" fill="#3a2a1a"/>
+      </svg>
+      <h4>Fossil Fuels</h4>
+    </div>
+    <div>
+      <svg viewBox="0 0 280 180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="280" height="180" fill="#cfe8df"/>
+        <circle cx="220" cy="35" r="18" fill="#ffd966"/>
+        <g transform="translate(60,80)">
+          <line x1="0" y1="0" x2="0" y2="80" stroke="#666" stroke-width="3"/>
+          <circle cx="0" cy="0" r="3" fill="#666"/>
+          <path d="M0,0 L35,-12 L33,-4 Z" fill="#fff" stroke="#666" stroke-width="1"/>
+          <path d="M0,0 L-26,-26 L-19,-19 Z" fill="#fff" stroke="#666" stroke-width="1"/>
+          <path d="M0,0 L-13,35 L-19,27 Z" fill="#fff" stroke="#666" stroke-width="1"/>
+        </g>
+        <g transform="translate(150,100)">
+          <line x1="0" y1="0" x2="0" y2="60" stroke="#666" stroke-width="2.5"/>
+          <path d="M0,0 L28,-10 L26,-3 Z" fill="#fff" stroke="#666" stroke-width="1"/>
+          <path d="M0,0 L-21,-21 L-15,-15 Z" fill="#fff" stroke="#666" stroke-width="1"/>
+          <path d="M0,0 L-10,28 L-15,21 Z" fill="#fff" stroke="#666" stroke-width="1"/>
+        </g>
+        <g transform="translate(200,110)">
+          <rect x="-25" y="0" width="50" height="30" fill="#1a3d70" stroke="#666" stroke-width="1.2"/>
+          <line x1="-25" y1="10" x2="25" y2="10" stroke="#fff" stroke-width="0.8"/>
+          <line x1="-25" y1="20" x2="25" y2="20" stroke="#fff" stroke-width="0.8"/>
+          <line x1="-13" y1="0" x2="-13" y2="30" stroke="#fff" stroke-width="0.8"/>
+          <line x1="0" y1="0" x2="0" y2="30" stroke="#fff" stroke-width="0.8"/>
+          <line x1="13" y1="0" x2="13" y2="30" stroke="#fff" stroke-width="0.8"/>
+        </g>
+        <rect x="0" y="160" width="280" height="20" fill="#1f5a3a"/>
+      </svg>
+      <h4>Renewables</h4>
+    </div>
+  </div>
+
   <div class="stats">
     <div class="stat"><span class="num">7M+</span><span class="label">Annual deaths from air pollution worldwide (WHO)</span></div>
     <div class="stat"><span class="num">~75%</span><span class="label">Of global CO₂ emissions come from fossil fuels</span></div>
@@ -142,25 +272,73 @@
 
 <section id="sectors">
   <h2>Key Sectors Driving Change</h2>
+  <div class="sector-grid">
 
-  <div class="callout">
-    <strong>⚡ Electricity</strong><br>
-    Solar and wind are now the cheapest sources of new electricity in most of the world. Every coal plant retired prevents thousands of tons of SO₂, NOₓ, and mercury emissions per year.
-  </div>
+    <div class="sector">
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="14" width="48" height="32" rx="2" fill="#1a3d70" stroke="#2e8b57" stroke-width="2"/>
+        <line x1="20" y1="14" x2="14" y2="46" stroke="#4caf50" stroke-width="1.5"/>
+        <line x1="32" y1="14" x2="26" y2="46" stroke="#4caf50" stroke-width="1.5"/>
+        <line x1="44" y1="14" x2="38" y2="46" stroke="#4caf50" stroke-width="1.5"/>
+        <line x1="56" y1="14" x2="50" y2="46" stroke="#4caf50" stroke-width="1.5"/>
+        <line x1="8" y1="24" x2="56" y2="24" stroke="#4caf50" stroke-width="1.5"/>
+        <line x1="8" y1="34" x2="56" y2="34" stroke="#4caf50" stroke-width="1.5"/>
+        <rect x="30" y="46" width="4" height="10" fill="#2e8b57"/>
+        <rect x="22" y="56" width="20" height="3" fill="#2e8b57"/>
+      </svg>
+      <h4>Electricity</h4>
+      <p>Solar and wind are now the cheapest sources of new electricity in most of the world. Every retired coal plant prevents thousands of tons of toxic emissions per year.</p>
+    </div>
 
-  <div class="callout">
-    <strong>🚗 Transportation</strong><br>
-    EVs eliminate tailpipe emissions, the largest source of urban air pollution. Even when charged on today's grid, an EV produces far less pollution over its lifetime than a gasoline car.
-  </div>
+    <div class="sector">
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8,40 L12,28 Q14,22 20,22 L44,22 Q50,22 52,28 L56,40 L56,48 L8,48 Z" fill="#2e8b57" stroke="#0f2f1f" stroke-width="2"/>
+        <rect x="16" y="26" width="14" height="10" rx="1" fill="#cfe8df"/>
+        <rect x="34" y="26" width="14" height="10" rx="1" fill="#cfe8df"/>
+        <circle cx="18" cy="48" r="6" fill="#1c2a22" stroke="#0f2f1f" stroke-width="1.5"/>
+        <circle cx="18" cy="48" r="2" fill="#cfe8df"/>
+        <circle cx="46" cy="48" r="6" fill="#1c2a22" stroke="#0f2f1f" stroke-width="1.5"/>
+        <circle cx="46" cy="48" r="2" fill="#cfe8df"/>
+        <path d="M30,14 L34,14 L32,20 L36,20 L28,30 L30,22 L26,22 Z" fill="#ffd966" stroke="#0f2f1f" stroke-width="1"/>
+      </svg>
+      <h4>Transportation</h4>
+      <p>EVs eliminate tailpipe emissions, the largest source of urban air pollution, producing far less lifetime pollution than gasoline vehicles.</p>
+    </div>
 
-  <div class="callout">
-    <strong>🏭 Industry</strong><br>
-    Green hydrogen, electric arc furnaces, and carbon capture are decarbonizing steel, cement, and chemicals — industries historically responsible for both CO₂ and toxic local pollution.
-  </div>
+    <div class="sector">
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="30" width="14" height="24" fill="#4a5a52" stroke="#0f2f1f" stroke-width="1.5"/>
+        <rect x="22" y="22" width="14" height="32" fill="#4a5a52" stroke="#0f2f1f" stroke-width="1.5"/>
+        <rect x="36" y="26" width="14" height="28" fill="#4a5a52" stroke="#0f2f1f" stroke-width="1.5"/>
+        <rect x="26" y="14" width="6" height="8" fill="#4a5a52" stroke="#0f2f1f" stroke-width="1.5"/>
+        <rect x="40" y="18" width="6" height="8" fill="#4a5a52" stroke="#0f2f1f" stroke-width="1.5"/>
+        <circle cx="29" cy="10" r="4" fill="#cfe8df" opacity="0.8"/>
+        <circle cx="43" cy="14" r="4" fill="#cfe8df" opacity="0.8"/>
+        <rect x="10" y="36" width="3" height="3" fill="#ffd966"/>
+        <rect x="16" y="36" width="3" height="3" fill="#ffd966"/>
+        <rect x="24" y="30" width="3" height="3" fill="#ffd966"/>
+        <rect x="30" y="30" width="3" height="3" fill="#ffd966"/>
+        <rect x="38" y="32" width="3" height="3" fill="#ffd966"/>
+        <rect x="44" y="32" width="3" height="3" fill="#ffd966"/>
+      </svg>
+      <h4>Industry</h4>
+      <p>Green hydrogen, electric arc furnaces, and carbon capture are decarbonizing steel, cement, and chemicals — cutting CO₂ and toxic local pollution.</p>
+    </div>
 
-  <div class="callout">
-    <strong>🏠 Buildings</strong><br>
-    Heat pumps replace gas furnaces, eliminating indoor combustion and improving both outdoor and indoor air quality.
+    <div class="sector">
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10,32 L32,12 L54,32 L54,54 L10,54 Z" fill="#2e8b57" stroke="#0f2f1f" stroke-width="2"/>
+        <rect x="26" y="36" width="12" height="18" fill="#0f2f1f"/>
+        <rect x="14" y="36" width="8" height="8" fill="#cfe8df"/>
+        <rect x="42" y="36" width="8" height="8" fill="#cfe8df"/>
+        <path d="M22,16 L22,8 L28,8 L28,12" fill="none" stroke="#0f2f1f" stroke-width="2"/>
+        <circle cx="32" cy="26" r="3" fill="#ffd966"/>
+        <path d="M32,21 L32,17 M32,31 L32,35 M27,26 L23,26 M37,26 L41,26" stroke="#ffd966" stroke-width="1.5"/>
+      </svg>
+      <h4>Buildings</h4>
+      <p>Heat pumps replace gas furnaces, eliminating indoor combustion and improving both outdoor and indoor air quality.</p>
+    </div>
+
   </div>
 </section>
 
@@ -188,7 +366,7 @@
 </main>
 
 <footer>
-  <p>© 2026 · An informational resource on the Clean Transition & Pollution</p>
+  <p>&copy; 2026 &middot; An informational resource on the Clean Transition &amp; Pollution</p>
   <p>Sources: WHO, IEA, IPCC, EPA</p>
 </footer>
 
